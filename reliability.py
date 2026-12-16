@@ -58,6 +58,7 @@ def _post(url: str, headers: dict, body: dict, tries: int = 4) -> dict:
 
 def call_model(model: dict, messages: list[dict], max_tokens: int = 400) -> str:
     """Send a chat to one model. `model` comes from models.json."""
+    max_tokens = model.get("max_tokens", max_tokens)  # per-model override from models.json
     provider, name = model["provider"], model["model"]
     temp = model.get("temperature", 0)
     if provider in ("openai", "openrouter"):
@@ -319,7 +320,8 @@ def demo_rows(items: dict, waves: int = 6, seed: int = 20261216) -> list[dict]:
 
 # ---------------------------------------------------------------- files and summary
 
-def write_rows(rows: list[dict], path: Path = RESULTS, append: bool = False) -> None:
+def write_rows(rows: list[dict], path: Path | None = None, append: bool = False) -> None:
+    path = path or RESULTS
     path.parent.mkdir(exist_ok=True)
     new = not (append and path.exists())
     with path.open("a" if append else "w", newline="", encoding="utf-8") as f:
@@ -329,7 +331,8 @@ def write_rows(rows: list[dict], path: Path = RESULTS, append: bool = False) -> 
         w.writerows(rows)
 
 
-def read_rows(path: Path = RESULTS) -> list[dict]:
+def read_rows(path: Path | None = None) -> list[dict]:
+    path = path or RESULTS
     out = []
     with path.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -402,8 +405,11 @@ def main(argv=None) -> None:
             write_rows(rows, Path(args.out))
             print(json.dumps(summarise(rows, demo=False), indent=1))
             return
+        # The first real wave replaces the demo data; re-running a wave replaces that wave's rows.
         was_demo = not SUMMARY.exists() or json.loads(SUMMARY.read_text()).get("demo", True)
-        write_rows(rows, append=not was_demo)
+        old_rows = [] if was_demo or not RESULTS.exists() else read_rows()
+        redone = {(r["wave"], r["model"]) for r in rows}
+        write_rows([r for r in old_rows if (r["wave"], r["model"]) not in redone] + rows)
         SUMMARY.write_text(json.dumps(summarise(read_rows(), demo=False), indent=1))
     else:
         SUMMARY.write_text(json.dumps(summarise(read_rows(), demo=False), indent=1))

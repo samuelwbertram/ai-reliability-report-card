@@ -125,3 +125,22 @@ def test_dashboard_handles_a_model_missing_from_the_first_wave():
     rows = [r for r in rl.demo_rows(ITEMS, waves=2) if not (r["model"] == "Model A" and r["wave"] == "Wave 1")]
     s = rl.summarise(rows, demo=True)
     assert s["cards"]["Model A"]["Wave 1"]["gpa"] is None and s["gpa_trend"]["Model A"][0] is None
+
+
+def test_rerun_replaces_the_wave_and_max_tokens_is_per_model(tmp_path, monkeypatch):
+    monkeypatch.setattr(rl, "RESULTS", tmp_path / "results.csv")
+    monkeypatch.setattr(rl, "SUMMARY", tmp_path / "summary.json")
+    seen = []
+    def fake_post(url, headers, body, tries=4):
+        seen.append(body.get("max_tokens"))
+        text = body["messages"][-1]["content"]
+        return {"content": [{"type": "text", "text": "Final answer: 500" if "Final answer: N" in text else "Final answer: A"}]}
+    monkeypatch.setattr(rl, "_post", fake_post)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    models = tmp_path / "models.json"
+    models.write_text(json.dumps([{"label": "M", "provider": "anthropic", "model": "x", "max_tokens": 1500}]))
+    for _ in range(2):
+        rl.main(["run", "--models", str(models), "--wave", "2027-01", "--limit", "1"])
+    rows = rl.read_rows(tmp_path / "results.csv")
+    assert len(rows) == len(rl.tasks({k: v[:1] for k, v in ITEMS.items()}))   # not doubled
+    assert set(seen) == {1500}
