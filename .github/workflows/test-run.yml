@@ -1,0 +1,60 @@
+name: Test run
+
+# A cheap check that the pipeline works on one real model. Add the API key for
+# your provider as a repository secret first, then run this from the Actions tab.
+# Results are attached to the run; the demo data in results/ is not touched.
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Provider"
+        type: choice
+        options: [anthropic, openai, google, openrouter]
+        default: anthropic
+      model:
+        description: "Model id, exactly as the provider's API names it"
+        required: true
+      limit:
+        description: "How many items to use (small keeps it cheap)"
+        default: "2"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write a one-model models.json
+        run: |
+          python - <<'PY'
+          import json, os
+          m = {"provider": os.environ["P"], "model": os.environ["M"]}
+          models = [{"label": "Test model", **m}]
+          if "reliability.py" == "negotiate.py":
+              models.append({"label": "Seller", "role": "seller", **m})
+          json.dump(models, open("models.json", "w"))
+          PY
+        env:
+          P: ${{ inputs.provider }}
+          M: ${{ inputs.model }}
+      - name: Run
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python reliability.py run --limit ${{ inputs.limit }} --wave test --out test-run.csv > test-summary.json
+          echo '### Test run summary' >> $GITHUB_STEP_SUMMARY
+          echo '```json' >> $GITHUB_STEP_SUMMARY
+          head -c 6000 test-summary.json >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-run
+          path: |
+            test-run.csv
+            test-summary.json

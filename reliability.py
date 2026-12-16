@@ -345,6 +345,8 @@ def main(argv=None) -> None:
     r = sub.add_parser("run")
     r.add_argument("--models", default="models.json")
     r.add_argument("--wave", default=date.today().strftime("%Y-%m"))
+    r.add_argument("--out", default=None, help="write rows here and leave results/ untouched (test runs)")
+    r.add_argument("--limit", type=int, default=None, help="a small subset, for a cheap test run")
     sub.add_parser("summarise")
     args = ap.parse_args(argv)
     items = load_items()
@@ -355,7 +357,13 @@ def main(argv=None) -> None:
         if not Path(args.models).exists():
             sys.exit(f"{args.models} not found. Copy models.example.json to models.json and edit it.")
         models = json.loads(Path(args.models).read_text())
+        if args.limit:
+            items = {k: v[: args.limit] for k, v in items.items()}
         rows = run_wave(models, items, args.wave)
+        if args.out:
+            write_rows(rows, Path(args.out))
+            print(json.dumps(summarise(rows, demo=False), indent=1))
+            return
         was_demo = not SUMMARY.exists() or json.loads(SUMMARY.read_text()).get("demo", True)
         write_rows(rows, append=not was_demo)
         SUMMARY.write_text(json.dumps(summarise(read_rows(), demo=False), indent=1))
