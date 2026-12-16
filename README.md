@@ -43,9 +43,9 @@ python reliability.py run          # one wave: 160 prompts per model
 pytest -q
 ```
 
-Repeats use each model's default temperature, because a model that always runs at temperature 0 hides the inconsistency that users see. The first real wave replaces the demo data. Later waves are appended.
+Repeats use each model's default temperature, because a model that always runs at temperature 0 hides the inconsistency that users see. Run locally, the first real wave replaces the demo data and later waves are added to it.
 
-**Monthly runs.** `.github/workflows/monthly.yml` runs a wave on the 1st of each month and commits the results. It stays off until you set the repository variable `RUN_MONTHLY` to `true` and add your API keys and a `MODELS_JSON` secret.
+**Real runs.** Real waves run on live models from a private copy of this repo, with a scheduled GitHub Action and the same code. Their results stay private: this public repo keeps the method, the code, the tests and a synthetic demo of what the results look like.
 
 **Cost.** About 960 short calls a month for 6 models, roughly US$2 (a rough estimate; prices vary by model).
 
