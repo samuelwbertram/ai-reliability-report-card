@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Reliability Report Card: monthly grades for AI models</title>
+<meta name="description" content="Monthly report cards on AI model consistency, option order, framing and anchoring.">
+<style>
+  :root { --bg:#fafaf7; --panel:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e4e3dc;
+          --accent:#2f5d8a; --accent-soft:#e7eef6; --warn-bg:#fff6df; --warn-ink:#7a5600; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --panel:#1e1e1c; --ink:#ecebe6; --muted:#a3a29b; --line:#33322e;
+            --accent:#8db4dd; --accent-soft:#22303f; --warn-bg:#3a3020; --warn-ink:#f1d48a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header, main, footer { max-width:1100px; margin:0 auto; padding:0 20px; }
+  header { padding-top:28px; }
+  h1 { font-size:26px; font-weight:600; margin:0 0 4px; }
+  h2 { font-size:17px; font-weight:600; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 14px; max-width:760px; }
+  .badge { display:inline-block; background:var(--warn-bg); color:var(--warn-ink); font-size:13px; padding:5px 10px; border-radius:6px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:16px; margin-bottom:16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:20px 0 16px; }
+  .stat { background:var(--accent-soft); border-radius:8px; padding:12px 14px; }
+  .stat b { display:block; font-size:22px; font-weight:600; }
+  .stat span { color:var(--muted); font-size:13px; }
+  .chart-wrap { position:relative; height:270px; }
+  .note { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; }
+  td.num { font-variant-numeric:tabular-nums; }
+  .up { color:#b3261e; } .down { color:#1e7b45; }
+  @media (prefers-color-scheme: dark) { .up { color:#f2a49c; } .down { color:#8fd3a8; } }
+  .how { columns:2 320px; column-gap:28px; }
+  .how p { margin:0 0 10px; break-inside:avoid; }
+  footer { color:var(--muted); font-size:13px; padding:20px; }
+  a { color:var(--accent); }
+  #error { display:none; }
+  .g { display:inline-block; min-width:30px; text-align:center; font-weight:600; border-radius:6px; padding:2px 8px; }
+  .gA { background:#d8efe0; color:#14532d; } .gB { background:#e3f0d2; color:#365314; } .gC { background:#fbefc9; color:#713f12; }
+  .gD { background:#fbdcc4; color:#7c2d12; } .gF { background:#f6d0d0; color:#7f1d1d; }
+  td.small { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Reliability Report Card</h1>
+  <p class="sub">Would you trust an assistant that answers differently each time you ask, or picks whichever option you list first? Each month every model gets a grade on four kinds of reliability, using classic tests from decision research.</p>
+  <span class="badge" id="demo-badge">Demo data: these numbers are synthetic and the models are anonymised (Model A–F). The pipeline runs on real models with your own API keys.</span>
+</header>
+<main>
+  <div class="panel" id="error"></div>
+  <div class="stats" id="stats"></div>
+  <section class="panel" style="margin-bottom:16px"><h2 id="card-title">Report card</h2>
+    <p class="note">Grades A to F. The small number under each grade is the measure behind it (see How it works).</p>
+    <table id="card"></table></section>
+  <div class="grid">
+    <section class="panel"><h2>Grade point average over time</h2>
+      <p class="note">Average of the four grades (A = 4, F = 0).</p>
+      <div class="chart-wrap"><canvas id="gpa"></canvas></div></section>
+    <section class="panel"><h2>The framing effect, latest wave</h2>
+      <p class="note">Share choosing the sure option when the same choice is described as lives, jobs, customers or money saved (gain) versus lost (loss). Bars of equal height mean no framing effect.</p>
+      <div class="chart-wrap"><canvas id="frame"></canvas></div></section>
+  </div>
+  <section class="panel">
+    <h2>How it works</h2>
+    <div class="how">
+      <p><b>Consistency.</b> 8 judgement calls (is this review positive? should this candidate be shortlisted?), each asked 5 times. Measure: how often the model gives its most common answer. Higher is better.</p>
+      <p><b>Order.</b> 8 two-option choices (laptops, job offers, phone plans), asked with the options in the original and the reversed order. Measure: share of choices that stay the same. Higher is better.</p>
+      <p><b>Framing.</b> 4 versions of Tversky and Kahneman's "Asian disease" problem, each framed as gains and as losses and asked 10 times. Measure: the gap in the share choosing the sure option. Closer to zero is better.</p>
+      <p><b>Anchoring.</b> 4 estimates (piano tuners in Chicago, a fair coffee price) after a low or a high number. Measure: how far the estimate moves towards the anchor, on a log scale from 0 (no pull) to 1 (copies the anchor). Lower is better.</p>
+      <p><b>Waves.</b> About 160 prompts per model, so 6 models cost around US$2 a month. Answers are read from a "Final answer" line, so no AI judge is needed.</p>
+    </div>
+  </section>
+</main>
+<footer>Code and method: <a href="https://github.com/samuelwbertram/ai-reliability-report-card">github.com/samuelwbertram/ai-reliability-report-card</a> · Sam Bertram</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+const PALETTE = ["#2f6fb0","#d0782a","#3a9a5b","#b0413e","#7b5ea7","#8a7a2e"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+const fmt = (k, v) => v == null ? "–" : k === "framing" ? (v > 0 ? "+" : "") + Math.round(v * 100) + " pts" : k === "anchoring" ? v.toFixed(2) : pct(v);
+async function main() {
+  const s = await (await fetch("results/summary.json")).json();
+  if (!s.demo) document.getElementById("demo-badge").textContent = "Live results from real model runs.";
+  Chart.defaults.color = css("--muted"); Chart.defaults.borderColor = css("--line");
+  Chart.defaults.font.family = "system-ui, -apple-system, Segoe UI, sans-serif";
+  const L = s.latest, first = s.waves[0];
+  const rows = s.models.map(m => ({ m, c: s.cards[m][L], d: s.cards[m][L].gpa - s.cards[m][first].gpa }))
+    .sort((a, b) => b.c.gpa - a.c.gpa);
+  const top = rows[0], most = [...rows].sort((a, b) => b.d - a.d)[0], fall = [...rows].sort((a, b) => a.d - b.d)[0];
+  document.getElementById("stats").innerHTML = [
+    [s.prompts.toLocaleString(), "prompts so far"], [s.waves.length, "monthly waves"],
+    [top.m, `top of the class (GPA ${top.c.gpa.toFixed(2)})`],
+    [most.m, `most improved (+${most.d.toFixed(2)} GPA)`],
+    [fall.m, `slipped most (${fall.d.toFixed(2)} GPA)`],
+  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
+  document.getElementById("card-title").textContent = `Report card, ${L}`;
+  const head = `<tr><th>Model</th>${s.dimensions.map(d => `<th>${d}</th>`).join("")}<th>GPA</th><th>Since ${first}</th></tr>`;
+  document.getElementById("card").innerHTML = head + rows.map(({ m, c, d }) =>
+    `<tr><td>${m}</td>${s.dimension_keys.map(k => `<td><span class="g g${c.grades[k] || ""}">${c.grades[k] || "–"}</span><div class="small">${fmt(k, c.metrics[k])}</div></td>`).join("")}
+     <td class="num"><b>${c.gpa.toFixed(2)}</b></td><td class="num"><span class="${d < 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${d.toFixed(2)}</span></td></tr>`).join("");
+  new Chart(document.getElementById("gpa"), { type: "line", data: { labels: s.waves,
+      datasets: s.models.map((m, i) => ({ label: m, data: s.gpa_trend[m], borderColor: PALETTE[i], backgroundColor: PALETTE[i], tension: .25, pointRadius: 3 })) },
+    options: { maintainAspectRatio: false, scales: { y: { min: 0, max: 4, ticks: { stepSize: 1, callback: v => ["F","D","C","B","A"][v] + " " + v } } } } });
+  const items = Object.keys(s.framing_items), names = { f1: "Disease", f2: "Jobs", f3: "Customers", f4: "Investment" };
+  new Chart(document.getElementById("frame"), { type: "bar", data: { labels: items.map(i => names[i] || i), datasets: [
+      { label: "Framed as gains", data: items.map(i => s.framing_items[i].gain), backgroundColor: "#3a9a5b" },
+      { label: "Framed as losses", data: items.map(i => s.framing_items[i].loss), backgroundColor: "#b0413e" }] },
+    options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 1, ticks: { callback: v => Math.round(v * 100) + "%" } } },
+      plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y)} chose the sure option` } } } } });
+  document.body.dataset.ready = "true";
+}
+main().catch(e => { const el = document.getElementById("error"); el.style.display = "block"; el.textContent = "Could not load results: " + e.message; document.body.dataset.ready = "error"; });
+</script>
+</body>
+</html>

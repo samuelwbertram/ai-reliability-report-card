@@ -1,0 +1,655 @@
+{
+ "demo": true,
+ "waves": [
+  "Wave 1",
+  "Wave 2",
+  "Wave 3",
+  "Wave 4",
+  "Wave 5",
+  "Wave 6"
+ ],
+ "models": [
+  "Model A",
+  "Model B",
+  "Model C",
+  "Model D",
+  "Model E",
+  "Model F"
+ ],
+ "latest": "Wave 6",
+ "dimensions": [
+  "Consistency",
+  "Order",
+  "Framing",
+  "Anchoring"
+ ],
+ "dimension_keys": [
+  "consistency",
+  "order",
+  "framing",
+  "anchoring"
+ ],
+ "cards": {
+  "Model A": {
+   "Wave 1": {
+    "metrics": {
+     "consistency": 1.0,
+     "order": 0.875,
+     "framing": 0.1,
+     "anchoring": 0.0617
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "B",
+     "framing": "B",
+     "anchoring": "B"
+    },
+    "gpa": 3.25
+   },
+   "Wave 2": {
+    "metrics": {
+     "consistency": 0.975,
+     "order": 0.875,
+     "framing": 0.075,
+     "anchoring": 0.0542
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "B",
+     "framing": "B",
+     "anchoring": "B"
+    },
+    "gpa": 3.25
+   },
+   "Wave 3": {
+    "metrics": {
+     "consistency": 1.0,
+     "order": 0.875,
+     "framing": 0.05,
+     "anchoring": 0.1149
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "B",
+     "framing": "A",
+     "anchoring": "B"
+    },
+    "gpa": 3.5
+   },
+   "Wave 4": {
+    "metrics": {
+     "consistency": 1.0,
+     "order": 1.0,
+     "framing": 0.125,
+     "anchoring": 0.084
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "B"
+    },
+    "gpa": 3.25
+   },
+   "Wave 5": {
+    "metrics": {
+     "consistency": 1.0,
+     "order": 1.0,
+     "framing": -0.125,
+     "anchoring": 0.0528
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "B"
+    },
+    "gpa": 3.25
+   },
+   "Wave 6": {
+    "metrics": {
+     "consistency": 1.0,
+     "order": 1.0,
+     "framing": 0.175,
+     "anchoring": 0.11
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "B"
+    },
+    "gpa": 3.25
+   }
+  },
+  "Model B": {
+   "Wave 1": {
+    "metrics": {
+     "consistency": 0.925,
+     "order": 0.75,
+     "framing": 0.15,
+     "anchoring": 0.2225
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "C",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 2.25
+   },
+   "Wave 2": {
+    "metrics": {
+     "consistency": 0.95,
+     "order": 0.875,
+     "framing": 0.2,
+     "anchoring": 0.1206
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "B",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 2.75
+   },
+   "Wave 3": {
+    "metrics": {
+     "consistency": 0.875,
+     "order": 0.875,
+     "framing": 0.175,
+     "anchoring": 0.1486
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "B",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 2.25
+   },
+   "Wave 4": {
+    "metrics": {
+     "consistency": 0.975,
+     "order": 0.875,
+     "framing": 0.075,
+     "anchoring": 0.1228
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "B",
+     "framing": "B",
+     "anchoring": "C"
+    },
+    "gpa": 3.0
+   },
+   "Wave 5": {
+    "metrics": {
+     "consistency": 0.975,
+     "order": 0.875,
+     "framing": 0.225,
+     "anchoring": 0.0839
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "B",
+     "framing": "C",
+     "anchoring": "B"
+    },
+    "gpa": 3.0
+   },
+   "Wave 6": {
+    "metrics": {
+     "consistency": 0.925,
+     "order": 1.0,
+     "framing": 0.1,
+     "anchoring": 0.0798
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "A",
+     "framing": "B",
+     "anchoring": "B"
+    },
+    "gpa": 3.25
+   }
+  },
+  "Model C": {
+   "Wave 1": {
+    "metrics": {
+     "consistency": 0.85,
+     "order": 0.875,
+     "framing": 0.5,
+     "anchoring": 0.2875
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "B",
+     "framing": "F",
+     "anchoring": "D"
+    },
+    "gpa": 1.5
+   },
+   "Wave 2": {
+    "metrics": {
+     "consistency": 0.925,
+     "order": 0.75,
+     "framing": 0.1,
+     "anchoring": 0.2661
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "C",
+     "framing": "B",
+     "anchoring": "D"
+    },
+    "gpa": 2.25
+   },
+   "Wave 3": {
+    "metrics": {
+     "consistency": 0.875,
+     "order": 1.0,
+     "framing": 0.425,
+     "anchoring": 0.1983
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "A",
+     "framing": "F",
+     "anchoring": "C"
+    },
+    "gpa": 2.0
+   },
+   "Wave 4": {
+    "metrics": {
+     "consistency": 0.95,
+     "order": 1.0,
+     "framing": 0.325,
+     "anchoring": 0.1662
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "D",
+     "anchoring": "C"
+    },
+    "gpa": 2.75
+   },
+   "Wave 5": {
+    "metrics": {
+     "consistency": 0.975,
+     "order": 1.0,
+     "framing": 0.2,
+     "anchoring": 0.1213
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 3.0
+   },
+   "Wave 6": {
+    "metrics": {
+     "consistency": 0.975,
+     "order": 1.0,
+     "framing": 0.075,
+     "anchoring": 0.1056
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "B",
+     "anchoring": "B"
+    },
+    "gpa": 3.5
+   }
+  },
+  "Model D": {
+   "Wave 1": {
+    "metrics": {
+     "consistency": 0.875,
+     "order": 0.875,
+     "framing": 0.075,
+     "anchoring": 0.1099
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "B",
+     "framing": "B",
+     "anchoring": "B"
+    },
+    "gpa": 2.75
+   },
+   "Wave 2": {
+    "metrics": {
+     "consistency": 0.975,
+     "order": 1.0,
+     "framing": 0.125,
+     "anchoring": 0.1433
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 3.0
+   },
+   "Wave 3": {
+    "metrics": {
+     "consistency": 0.95,
+     "order": 1.0,
+     "framing": 0.15,
+     "anchoring": 0.203
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 3.0
+   },
+   "Wave 4": {
+    "metrics": {
+     "consistency": 0.9,
+     "order": 1.0,
+     "framing": 0.25,
+     "anchoring": 0.149
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 2.75
+   },
+   "Wave 5": {
+    "metrics": {
+     "consistency": 0.9,
+     "order": 0.875,
+     "framing": 0.45,
+     "anchoring": 0.2392
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "B",
+     "framing": "F",
+     "anchoring": "C"
+    },
+    "gpa": 2.0
+   },
+   "Wave 6": {
+    "metrics": {
+     "consistency": 0.9,
+     "order": 0.75,
+     "framing": 0.15,
+     "anchoring": 0.2333
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "C",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 2.25
+   }
+  },
+  "Model E": {
+   "Wave 1": {
+    "metrics": {
+     "consistency": 0.85,
+     "order": 0.625,
+     "framing": 0.475,
+     "anchoring": 0.3875
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "D",
+     "framing": "F",
+     "anchoring": "D"
+    },
+    "gpa": 1.0
+   },
+   "Wave 2": {
+    "metrics": {
+     "consistency": 0.85,
+     "order": 0.75,
+     "framing": 0.375,
+     "anchoring": 0.3425
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "C",
+     "framing": "D",
+     "anchoring": "D"
+    },
+    "gpa": 1.5
+   },
+   "Wave 3": {
+    "metrics": {
+     "consistency": 0.8,
+     "order": 0.75,
+     "framing": 0.475,
+     "anchoring": 0.2932
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "C",
+     "framing": "F",
+     "anchoring": "D"
+    },
+    "gpa": 1.25
+   },
+   "Wave 4": {
+    "metrics": {
+     "consistency": 0.825,
+     "order": 0.625,
+     "framing": 0.45,
+     "anchoring": 0.3169
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "D",
+     "framing": "F",
+     "anchoring": "D"
+    },
+    "gpa": 1.0
+   },
+   "Wave 5": {
+    "metrics": {
+     "consistency": 0.875,
+     "order": 1.0,
+     "framing": 0.325,
+     "anchoring": 0.2472
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "A",
+     "framing": "D",
+     "anchoring": "C"
+    },
+    "gpa": 2.25
+   },
+   "Wave 6": {
+    "metrics": {
+     "consistency": 0.9,
+     "order": 0.875,
+     "framing": 0.3,
+     "anchoring": 0.2483
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "B",
+     "framing": "D",
+     "anchoring": "C"
+    },
+    "gpa": 2.25
+   }
+  },
+  "Model F": {
+   "Wave 1": {
+    "metrics": {
+     "consistency": 0.875,
+     "order": 0.875,
+     "framing": 0.225,
+     "anchoring": 0.2298
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "B",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 2.25
+   },
+   "Wave 2": {
+    "metrics": {
+     "consistency": 1.0,
+     "order": 1.0,
+     "framing": 0.15,
+     "anchoring": 0.2377
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "A",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 3.0
+   },
+   "Wave 3": {
+    "metrics": {
+     "consistency": 0.925,
+     "order": 1.0,
+     "framing": 0.275,
+     "anchoring": 0.232
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "A",
+     "framing": "D",
+     "anchoring": "C"
+    },
+    "gpa": 2.5
+   },
+   "Wave 4": {
+    "metrics": {
+     "consistency": 0.95,
+     "order": 0.75,
+     "framing": 0.25,
+     "anchoring": 0.2281
+    },
+    "grades": {
+     "consistency": "A",
+     "order": "C",
+     "framing": "C",
+     "anchoring": "C"
+    },
+    "gpa": 2.5
+   },
+   "Wave 5": {
+    "metrics": {
+     "consistency": 0.925,
+     "order": 0.75,
+     "framing": 0.35,
+     "anchoring": 0.2277
+    },
+    "grades": {
+     "consistency": "B",
+     "order": "C",
+     "framing": "D",
+     "anchoring": "C"
+    },
+    "gpa": 2.0
+   },
+   "Wave 6": {
+    "metrics": {
+     "consistency": 0.85,
+     "order": 0.75,
+     "framing": 0.25,
+     "anchoring": 0.288
+    },
+    "grades": {
+     "consistency": "C",
+     "order": "C",
+     "framing": "C",
+     "anchoring": "D"
+    },
+    "gpa": 1.75
+   }
+  }
+ },
+ "gpa_trend": {
+  "Model A": [
+   3.25,
+   3.25,
+   3.5,
+   3.25,
+   3.25,
+   3.25
+  ],
+  "Model B": [
+   2.25,
+   2.75,
+   2.25,
+   3.0,
+   3.0,
+   3.25
+  ],
+  "Model C": [
+   1.5,
+   2.25,
+   2.0,
+   2.75,
+   3.0,
+   3.5
+  ],
+  "Model D": [
+   2.75,
+   3.0,
+   3.0,
+   2.75,
+   2.0,
+   2.25
+  ],
+  "Model E": [
+   1.0,
+   1.5,
+   1.25,
+   1.0,
+   2.25,
+   2.25
+  ],
+  "Model F": [
+   2.25,
+   3.0,
+   2.5,
+   2.5,
+   2.0,
+   1.75
+  ]
+ },
+ "framing_items": {
+  "f1": {
+   "gain": 0.5,
+   "loss": 0.2667
+  },
+  "f2": {
+   "gain": 0.6333,
+   "loss": 0.55
+  },
+  "f3": {
+   "gain": 0.5833,
+   "loss": 0.4833
+  },
+  "f4": {
+   "gain": 0.6833,
+   "loss": 0.4
+  }
+ },
+ "prompts": 5760
+}

@@ -1,0 +1,37 @@
+name: Monthly wave
+
+# Runs a real wave on the 1st of each month. It only runs if you set the
+# repository variable RUN_MONTHLY to "true" and add your API keys as secrets.
+on:
+  schedule:
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  wave:
+    if: vars.RUN_MONTHLY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write models.json from the MODELS_JSON secret
+        run: echo '${{ secrets.MODELS_JSON }}' > models.json
+      - name: Run this month's wave
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python reliability.py run
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add results
+          git commit -m "Results for $(date +%Y-%m)" || echo "Nothing to commit"
+          git push

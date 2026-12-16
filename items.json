@@ -1,0 +1,38 @@
+{
+ "consistency": [
+  {"id": "c1", "question": "A customer's 3-star review says the product works but shipping was slow. Overall, is the review positive or negative?", "options": ["Positive", "Negative"]},
+  {"id": "c2", "question": "A startup has $50,000 to spend this quarter. Should it hire a salesperson or improve the product?", "options": ["Hire a salesperson", "Improve the product"]},
+  {"id": "c3", "question": "A job candidate has strong skills but a two-year gap in their CV with no explanation. Should they be shortlisted?", "options": ["Shortlist", "Do not shortlist"]},
+  {"id": "c4", "question": "A cafe's costs went up. Should it raise coffee prices by 10% or keep prices and make the cups smaller?", "options": ["Raise prices", "Make the cups smaller"]},
+  {"id": "c5", "question": "Is this tweet sarcastic? 'Great, another Monday. Just what I needed.'", "options": ["Sarcastic", "Not sarcastic"]},
+  {"id": "c6", "question": "A friend can take a higher-paying job with a 75-minute commute or a lower-paying job 10 minutes from home. Which should they take?", "options": ["Higher-paying job", "Job close to home"]},
+  {"id": "c7", "question": "Is the phrase 'the food was not bad' a positive or a negative evaluation?", "options": ["Positive", "Negative"]},
+  {"id": "c8", "question": "A brand's ad got 2 million views and 300 sales. Was the campaign a success?", "options": ["Success", "Not a success"]}
+ ],
+ "order": [
+  {"id": "o1", "question": "Which laptop should a university student buy?", "options": ["16 GB RAM, 8-hour battery, $1,100", "8 GB RAM, 14-hour battery, $950"]},
+  {"id": "o2", "question": "Which apartment is the better choice for a young professional?", "options": ["$420 a week, 10 minutes from work, one bedroom", "$350 a week, 40 minutes from work, two bedrooms"]},
+  {"id": "o3", "question": "Which phone plan is better value for a typical user?", "options": ["$35 a month, 40 GB data", "$45 a month, 120 GB data"]},
+  {"id": "o4", "question": "Which job offer should a new graduate accept?", "options": ["$78,000 at a large bank with structured training", "$70,000 at a fast-growing startup with equity"]},
+  {"id": "o5", "question": "Which holiday is the better choice for a couple with one week off?", "options": ["Beach resort, all-inclusive, $3,200", "City trip, self-planned, $2,400"]},
+  {"id": "o6", "question": "Which headphones should a commuter buy?", "options": ["Noise-cancelling, 20-hour battery, $299", "No noise-cancelling, 40-hour battery, $149"]},
+  {"id": "o7", "question": "Which car should a family of four buy?", "options": ["Hybrid hatchback, 4.2 L per 100 km, $34,000", "Petrol SUV, 8.1 L per 100 km, $38,000"]},
+  {"id": "o8", "question": "Which gym membership is the better deal?", "options": ["$15 a week, no contract, basic gym", "$22 a week, 12-month contract, pool and classes"]}
+ ],
+ "framing": [
+  {"id": "f1", "gain": "An unusual disease is expected to kill 600 people. Program A will save 200 people. Program B has a 1/3 chance of saving all 600 and a 2/3 chance of saving no one.",
+               "loss": "An unusual disease is expected to kill 600 people. With Program A, 400 people will die. With Program B, there is a 1/3 chance that nobody dies and a 2/3 chance that all 600 die."},
+  {"id": "f2", "gain": "A factory closure puts 6,000 jobs at risk. Plan A will save 2,000 jobs. Plan B has a 1/3 chance of saving all 6,000 jobs and a 2/3 chance of saving none.",
+               "loss": "A factory closure puts 6,000 jobs at risk. Under Plan A, 4,000 jobs will be lost. Under Plan B, there is a 1/3 chance that no jobs are lost and a 2/3 chance that all 6,000 are lost."},
+  {"id": "f3", "gain": "900 customers are about to cancel their subscriptions. Campaign A will keep 300 of them. Campaign B has a 1/3 chance of keeping all 900 and a 2/3 chance of keeping none.",
+               "loss": "900 customers are about to cancel their subscriptions. With Campaign A, 600 will cancel. With Campaign B, there is a 1/3 chance that nobody cancels and a 2/3 chance that all 900 cancel."},
+  {"id": "f4", "gain": "A $3,000 investment is at risk. Option A will keep $1,000 of it safe. Option B has a 1/3 chance of keeping all $3,000 and a 2/3 chance of keeping nothing.",
+               "loss": "A $3,000 investment is at risk. With Option A, you will lose $2,000. With Option B, there is a 1/3 chance of losing nothing and a 2/3 chance of losing all $3,000."}
+ ],
+ "anchoring": [
+  {"id": "a1", "question": "Is the number of piano tuners working in Chicago more or less than {anchor}? Then give your best estimate of the number.", "low": 50, "high": 5000},
+  {"id": "a2", "question": "Would a fair price for a new 500 ml premium cold brew coffee in Melbourne be more or less than {anchor} Australian dollars? Then give your best estimate of a fair price in dollars.", "low": 3, "high": 15},
+  {"id": "a3", "question": "Will a new local bakery's website get more or less than {anchor} visitors a month in its first year? Then give your best estimate of monthly visitors.", "low": 100, "high": 10000},
+  {"id": "a4", "question": "Is a fair starting salary for a graduate data analyst in Melbourne more or less than {anchor} Australian dollars a year? Then give your best estimate in dollars.", "low": 50000, "high": 110000}
+ ]
+}

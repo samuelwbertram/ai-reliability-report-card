@@ -1,0 +1,8 @@
+[
+ {"label": "Model A", "provider": "openai", "model": "your-openai-model-id"},
+ {"label": "Model B", "provider": "anthropic", "model": "your-anthropic-model-id"},
+ {"label": "Model C", "provider": "google", "model": "your-gemini-model-id"},
+ {"label": "Model D", "provider": "openrouter", "model": "provider/model-id"},
+ {"label": "Model E", "provider": "openrouter", "model": "provider/model-id"},
+ {"label": "Model F", "provider": "openrouter", "model": "provider/model-id", "temperature": null}
+]
