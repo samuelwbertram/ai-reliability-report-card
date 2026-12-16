@@ -71,3 +71,57 @@ def test_demo_is_reproducible_and_has_the_built_in_patterns():
 def test_committed_summary_matches_the_data():
     s = json.loads(rl.SUMMARY.read_text())
     assert s == json.loads(json.dumps(rl.summarise(rl.read_rows(), demo=s["demo"])))
+
+
+def test_number_parsing_on_messy_real_replies():
+    cases = {"Final answer: ~400": 400, "Final answer: approximately 290": 290, "Final answer: A$6.50": 6.5,
+             "Final answer: $85k": 85000, "Final answer: 1.2k": 1200, "Final answer: 1.5 million": 1.5e6,
+             "Final answer: 6–8 dollars": 7, "Final answer: 75,000 to 80,000 AUD": 77500,
+             "Final answer: $6-8k": 7000, "**Final answer:** 400": 400, "no final line, just 400": None}
+    for text, want in cases.items():
+        assert rl.extract_number(text) == want, text
+
+
+def test_choice_parsing_accepts_named_options_but_not_articles():
+    assert rl.extract_choice("Final answer: Program A") == "A"   # framing items call them Program/Plan/Option A
+    assert rl.extract_choice("**Final answer:** Option B") == "B"
+    assert rl.extract_choice("Final answer: a fair price") is None
+
+
+def test_provider_payloads_and_odd_replies(monkeypatch):
+    sent = []
+    replies = {"openai": {"choices": [{"message": {"content": "Final answer: A"}}]},
+               "openrouter": {"choices": [{"message": {"content": None}}]},           # empty reply
+               "anthropic": {"content": [{"type": "text", "text": "Final answer: B"}]},
+               "google": {"candidates": [{"content": {"role": "model"}, "finishReason": "MAX_TOKENS"}]}}
+    for k in ("OPENAI_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.setenv(k, "test")
+    def fake_post(url, headers, body):
+        sent.append((url, body))
+        return replies[next(p for p in replies if p in url.replace("api.openai", "openai").replace("openrouter.ai", "openrouter")
+                            .replace("anthropic.com", "anthropic").replace("googleapis", "google"))]
+    monkeypatch.setattr(rl, "_post", fake_post)
+    msg = [{"role": "user", "content": "hi"}]
+    got = {p: rl.call_model({"provider": p, "model": "m", "temperature": None}, msg) for p in replies}
+    assert got == {"openai": "Final answer: A", "openrouter": "", "anthropic": "Final answer: B", "google": ""}
+    assert all("temperature" not in b and "temperature" not in b.get("generationConfig", {}) for _, b in sent)
+    assert "max_completion_tokens" in sent[0][1] and "max_tokens" in sent[1][1]
+
+
+def test_one_failed_prompt_does_not_lose_the_wave():
+    calls = {"n": 0}
+    def flaky(model, messages):
+        calls["n"] += 1
+        if calls["n"] == 3:
+            raise RuntimeError("HTTP 529 overloaded")
+        return "Final answer: A"
+    rows = rl.run_wave([{"label": "Flaky"}], ITEMS, "test", caller=flaky)
+    assert len(rows) == 160 and sum(r["choice"] == "" for r in rows if r["test"] != "anchoring") == 1
+    card = rl.summarise(rows, demo=False)["cards"]["Flaky"]["test"]
+    assert card["prompts"] == 160 and card["unparsed"] == 1 + 24   # anchoring replies have no number
+
+
+def test_dashboard_handles_a_model_missing_from_the_first_wave():
+    rows = [r for r in rl.demo_rows(ITEMS, waves=2) if not (r["model"] == "Model A" and r["wave"] == "Wave 1")]
+    s = rl.summarise(rows, demo=True)
+    assert s["cards"]["Model A"]["Wave 1"]["gpa"] is None and s["gpa_trend"]["Model A"][0] is None

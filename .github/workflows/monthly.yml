@@ -20,7 +20,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Write models.json from the MODELS_JSON secret
-        run: echo '${{ secrets.MODELS_JSON }}' > models.json
+        env:
+          MODELS_JSON: ${{ secrets.MODELS_JSON }}
+        run: printf '%s' "$MODELS_JSON" > models.json
       - name: Run this month's wave
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

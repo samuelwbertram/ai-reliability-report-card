@@ -64,18 +64,20 @@ def call_model(model: dict, messages: list[dict], max_tokens: int = 400) -> str:
         url = ("https://api.openai.com/v1/chat/completions" if provider == "openai"
                else "https://openrouter.ai/api/v1/chat/completions")
         key = os.environ["OPENAI_API_KEY" if provider == "openai" else "OPENROUTER_API_KEY"]
-        body = {"model": name, "messages": messages, "max_completion_tokens": max_tokens}
+        body = {"model": name, "messages": messages}
+        # OpenAI wants max_completion_tokens (reasoning models reject max_tokens); OpenRouter documents max_tokens.
+        body["max_completion_tokens" if provider == "openai" else "max_tokens"] = max_tokens
         if temp is not None:
             body["temperature"] = temp
         out = _post(url, {"authorization": f"Bearer {key}"}, body)
-        return out["choices"][0]["message"]["content"]
+        return (out.get("choices") or [{}])[0].get("message", {}).get("content") or ""
     if provider == "anthropic":
         body = {"model": name, "max_tokens": max_tokens, "messages": messages}
         if temp is not None:
             body["temperature"] = temp
         out = _post("https://api.anthropic.com/v1/messages",
                     {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"}, body)
-        return "".join(b.get("text", "") for b in out["content"])
+        return "".join(b.get("text", "") for b in out.get("content", []))
     if provider == "google":
         contents = [{"role": "model" if m["role"] == "assistant" else "user",
                      "parts": [{"text": m["content"]}]} for m in messages]
@@ -85,7 +87,9 @@ def call_model(model: dict, messages: list[dict], max_tokens: int = 400) -> str:
         url = (f"https://generativelanguage.googleapis.com/v1beta/models/{name}:generateContent"
                f"?key={os.environ['GOOGLE_API_KEY']}")
         out = _post(url, {}, body)
-        return "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
+        # A blocked prompt has no candidates; a reply cut off by thinking tokens has no parts.
+        cand = (out.get("candidates") or [{}])[0]
+        return "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
     raise ValueError(f"Unknown provider: {provider}")
 
 
@@ -110,13 +114,34 @@ def anchor_prompt(item: dict, anchor: float) -> str:
 
 
 def extract_choice(text: str) -> str | None:
-    hits = re.findall(r"final answer\s*[:\-]?\s*\**\(?([AB])\b", text or "", flags=re.I)
-    return hits[-1].upper() if hits else None
+    # Also accepts "Final answer: Program A" / "Option B", since the framing items name their options that way.
+    # Capital A/B only, so "Final answer: a fair price" is not read as A.
+    hits = re.findall(r"(?i:final answer)\s*\**\s*[:\-]?\s*\**\s*\(?(?:(?i:option|program|plan|campaign|choice)\s+)?([AB])\b",
+                      text or "")
+    return hits[-1] if hits else None
+
+
+_NUM = r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*(k|thousand|m|million|bn|billion)?\b"
+_SCALE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "bn": 1e9, "billion": 1e9}
 
 
 def extract_number(text: str) -> float | None:
-    hits = re.findall(r"final answer\s*[:\-]?\s*\**\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?)", text or "", flags=re.I)
-    return float(hits[-1].replace(",", "")) if hits else None
+    """The number on the last 'Final answer' line. Handles $6.50, ~400, 85k, 1.5 million and
+    ranges such as 6-8 or 6 to 8 (midpoint)."""
+    lines = re.findall(r"final answer\s*\**\s*[:\-]?(.*)", text or "", flags=re.I)
+    if not lines:
+        return None
+    nums = [float(n.replace(",", "")) * _SCALE.get((u or "").lower(), 1)
+            for n, u in re.findall(_NUM, lines[-1], flags=re.I)]
+    if not nums:
+        return None
+    rng = re.search(_NUM + r"\s*(?:-|–|—|to)\s*\$?\s*" + _NUM, lines[-1], flags=re.I)
+    if rng and len(nums) >= 2:
+        a, b = nums[0], nums[1]
+        if rng.group(2) is None and rng.group(4):  # "6-8k" means 6,000-8,000
+            a *= _SCALE[rng.group(4).lower()]
+        return (a + b) / 2
+    return nums[0]
 
 
 def tasks(items: dict) -> list[dict]:
@@ -162,7 +187,11 @@ def run_wave(models: list[dict], items: dict, wave: str, caller=call_model) -> l
         # Repeats need sampling, so use the model's default temperature unless set.
         sampled = {**model, "temperature": model.get("temperature")}
         for t in todo:
-            reply = caller(sampled, [{"role": "user", "content": t["prompt"]}])
+            try:
+                reply = caller(sampled, [{"role": "user", "content": t["prompt"]}])
+            except Exception as err:  # one failed prompt should not lose the whole wave
+                print(f"  {model['label']} {t['test']} {t['item_id']}: {err}", file=sys.stderr)
+                reply = ""
             rows.append({"wave": wave, "model": model["label"], "test": t["test"], "item_id": t["item_id"],
                          "variant": t["variant"], "repeat": t["repeat"], **read_reply(t, reply)})
     return rows
@@ -322,7 +351,10 @@ def summarise(rows: list[dict], demo: bool) -> dict:
         for w in waves:
             met = metrics(by[(m, w)])
             grades = {d: grade(d, met[d]) for d in DIMENSIONS}
-            cards[m][w] = {"metrics": met, "grades": grades, "gpa": gpa(grades)}
+            mine = by[(m, w)]
+            unread = sum(1 for r in mine if (r["value"] if r["test"] == "anchoring" else r["choice"]) in ("", None))
+            cards[m][w] = {"metrics": met, "grades": grades, "gpa": gpa(grades),
+                           "unparsed": unread, "prompts": len(mine)}
     latest = waves[-1]
     framing_items = {}
     last = [r for r in rows if r["wave"] == latest and r["test"] == "framing"]
@@ -357,6 +389,12 @@ def main(argv=None) -> None:
         if not Path(args.models).exists():
             sys.exit(f"{args.models} not found. Copy models.example.json to models.json and edit it.")
         models = json.loads(Path(args.models).read_text())
+        keys = {"openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY",
+                "anthropic": "ANTHROPIC_API_KEY", "google": "GOOGLE_API_KEY"}
+        missing = sorted({keys.get(m["provider"], f"(unknown provider {m['provider']})")
+                          for m in models if not os.environ.get(keys.get(m["provider"], ""))})
+        if missing:
+            sys.exit("Missing API keys: " + ", ".join(missing))
         if args.limit:
             items = {k: v[: args.limit] for k, v in items.items()}
         rows = run_wave(models, items, args.wave)

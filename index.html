@@ -20,8 +20,8 @@
   .sub { color:var(--muted); margin:0 0 14px; max-width:760px; }
   .badge { display:inline-block; background:var(--warn-bg); color:var(--warn-ink); font-size:13px; padding:5px 10px; border-radius:6px; }
   .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:16px; margin-bottom:16px; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:20px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr)); gap:16px; margin-bottom:16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:12px; margin:20px 0 16px; }
   .stat { background:var(--accent-soft); border-radius:8px; padding:12px 14px; }
   .stat b { display:block; font-size:22px; font-weight:600; }
   .stat span { color:var(--muted); font-size:13px; }
@@ -38,6 +38,10 @@
   footer { color:var(--muted); font-size:13px; padding:20px; }
   a { color:var(--accent); }
   #error { display:none; }
+  .grid > * { min-width:0; }
+  .table-scroll { overflow-x:auto; }
+  td { white-space:nowrap; }
+  @media (max-width:480px) { header, main, footer { padding-left:14px; padding-right:14px; } .panel { padding:14px 12px; } }
   .g { display:inline-block; min-width:30px; text-align:center; font-weight:600; border-radius:6px; padding:2px 8px; }
   .gA { background:#d8efe0; color:#14532d; } .gB { background:#e3f0d2; color:#365314; } .gC { background:#fbefc9; color:#713f12; }
   .gD { background:#fbdcc4; color:#7c2d12; } .gF { background:#f6d0d0; color:#7f1d1d; }
@@ -55,7 +59,7 @@
   <div class="stats" id="stats"></div>
   <section class="panel" style="margin-bottom:16px"><h2 id="card-title">Report card</h2>
     <p class="note">Grades A to F. The small number under each grade is the measure behind it (see How it works).</p>
-    <table id="card"></table></section>
+    <div class="table-scroll"><table id="card"></table></div></section>
   <div class="grid">
     <section class="panel"><h2>Grade point average over time</h2>
       <p class="note">Average of the four grades (A = 4, F = 0).</p>
@@ -81,6 +85,7 @@
 const PALETTE = ["#2f6fb0","#d0782a","#3a9a5b","#b0413e","#7b5ea7","#8a7a2e"];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+const num = (v, sign) => v == null ? "–" : (sign && v > 0 ? "+" : "") + v.toFixed(2);
 const fmt = (k, v) => v == null ? "–" : k === "framing" ? (v > 0 ? "+" : "") + Math.round(v * 100) + " pts" : k === "anchoring" ? v.toFixed(2) : pct(v);
 async function main() {
   const s = await (await fetch("results/summary.json")).json();
@@ -88,20 +93,23 @@ async function main() {
   Chart.defaults.color = css("--muted"); Chart.defaults.borderColor = css("--line");
   Chart.defaults.font.family = "system-ui, -apple-system, Segoe UI, sans-serif";
   const L = s.latest, first = s.waves[0];
-  const rows = s.models.map(m => ({ m, c: s.cards[m][L], d: s.cards[m][L].gpa - s.cards[m][first].gpa }))
-    .sort((a, b) => b.c.gpa - a.c.gpa);
-  const top = rows[0], most = [...rows].sort((a, b) => b.d - a.d)[0], fall = [...rows].sort((a, b) => a.d - b.d)[0];
+  // A model with no graded answers in a wave (added later, or every reply unreadable) has gpa null.
+  const rows = s.models.map(m => { const c = s.cards[m][L], g0 = s.cards[m][first].gpa;
+      return { m, c, d: c.gpa != null && g0 != null ? c.gpa - g0 : null }; })
+    .sort((a, b) => (b.c.gpa ?? -1) - (a.c.gpa ?? -1));
+  const moved = rows.filter(r => r.d != null);
+  const top = rows[0], most = [...moved].sort((a, b) => b.d - a.d)[0], fall = [...moved].sort((a, b) => a.d - b.d)[0];
   document.getElementById("stats").innerHTML = [
     [s.prompts.toLocaleString(), "prompts so far"], [s.waves.length, "monthly waves"],
-    [top.m, `top of the class (GPA ${top.c.gpa.toFixed(2)})`],
-    [most.m, `most improved (+${most.d.toFixed(2)} GPA)`],
-    [fall.m, `slipped most (${fall.d.toFixed(2)} GPA)`],
-  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
+    top && top.c.gpa != null ? [top.m, `top of the class (GPA ${num(top.c.gpa)})`] : null,
+    most && most.d > 0 ? [most.m, `most improved (${num(most.d, true)} GPA)`] : null,
+    fall && fall.d < 0 ? [fall.m, `slipped most (${num(fall.d, true)} GPA)`] : null,
+  ].filter(Boolean).map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
   document.getElementById("card-title").textContent = `Report card, ${L}`;
   const head = `<tr><th>Model</th>${s.dimensions.map(d => `<th>${d}</th>`).join("")}<th>GPA</th><th>Since ${first}</th></tr>`;
   document.getElementById("card").innerHTML = head + rows.map(({ m, c, d }) =>
     `<tr><td>${m}</td>${s.dimension_keys.map(k => `<td><span class="g g${c.grades[k] || ""}">${c.grades[k] || "–"}</span><div class="small">${fmt(k, c.metrics[k])}</div></td>`).join("")}
-     <td class="num"><b>${c.gpa.toFixed(2)}</b></td><td class="num"><span class="${d < 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${d.toFixed(2)}</span></td></tr>`).join("");
+     <td class="num"><b>${num(c.gpa)}</b></td><td class="num"><span class="${d == null ? "" : d < 0 ? "up" : "down"}">${num(d, true)}</span></td></tr>`).join("");
   new Chart(document.getElementById("gpa"), { type: "line", data: { labels: s.waves,
       datasets: s.models.map((m, i) => ({ label: m, data: s.gpa_trend[m], borderColor: PALETTE[i], backgroundColor: PALETTE[i], tension: .25, pointRadius: 3 })) },
     options: { maintainAspectRatio: false, scales: { y: { min: 0, max: 4, ticks: { stepSize: 1, callback: v => ["F","D","C","B","A"][v] + " " + v } } } } });

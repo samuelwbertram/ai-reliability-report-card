@@ -44,7 +44,9 @@
      "framing": "B",
      "anchoring": "B"
     },
-    "gpa": 3.25
+    "gpa": 3.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 2": {
     "metrics": {
@@ -59,7 +61,9 @@
      "framing": "B",
      "anchoring": "B"
     },
-    "gpa": 3.25
+    "gpa": 3.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 3": {
     "metrics": {
@@ -74,7 +78,9 @@
      "framing": "A",
      "anchoring": "B"
     },
-    "gpa": 3.5
+    "gpa": 3.5,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 4": {
     "metrics": {
@@ -89,7 +95,9 @@
      "framing": "C",
      "anchoring": "B"
     },
-    "gpa": 3.25
+    "gpa": 3.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 5": {
     "metrics": {
@@ -104,7 +112,9 @@
      "framing": "C",
      "anchoring": "B"
     },
-    "gpa": 3.25
+    "gpa": 3.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 6": {
     "metrics": {
@@ -119,7 +129,9 @@
      "framing": "C",
      "anchoring": "B"
     },
-    "gpa": 3.25
+    "gpa": 3.25,
+    "unparsed": 0,
+    "prompts": 160
    }
   },
   "Model B": {
@@ -136,7 +148,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 2.25
+    "gpa": 2.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 2": {
     "metrics": {
@@ -151,7 +165,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 2.75
+    "gpa": 2.75,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 3": {
     "metrics": {
@@ -166,7 +182,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 2.25
+    "gpa": 2.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 4": {
     "metrics": {
@@ -181,7 +199,9 @@
      "framing": "B",
      "anchoring": "C"
     },
-    "gpa": 3.0
+    "gpa": 3.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 5": {
     "metrics": {
@@ -196,7 +216,9 @@
      "framing": "C",
      "anchoring": "B"
     },
-    "gpa": 3.0
+    "gpa": 3.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 6": {
     "metrics": {
@@ -211,7 +233,9 @@
      "framing": "B",
      "anchoring": "B"
     },
-    "gpa": 3.25
+    "gpa": 3.25,
+    "unparsed": 0,
+    "prompts": 160
    }
   },
   "Model C": {
@@ -228,7 +252,9 @@
      "framing": "F",
      "anchoring": "D"
     },
-    "gpa": 1.5
+    "gpa": 1.5,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 2": {
     "metrics": {
@@ -243,7 +269,9 @@
      "framing": "B",
      "anchoring": "D"
     },
-    "gpa": 2.25
+    "gpa": 2.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 3": {
     "metrics": {
@@ -258,7 +286,9 @@
      "framing": "F",
      "anchoring": "C"
     },
-    "gpa": 2.0
+    "gpa": 2.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 4": {
     "metrics": {
@@ -273,7 +303,9 @@
      "framing": "D",
      "anchoring": "C"
     },
-    "gpa": 2.75
+    "gpa": 2.75,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 5": {
     "metrics": {
@@ -288,7 +320,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 3.0
+    "gpa": 3.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 6": {
     "metrics": {
@@ -303,7 +337,9 @@
      "framing": "B",
      "anchoring": "B"
     },
-    "gpa": 3.5
+    "gpa": 3.5,
+    "unparsed": 0,
+    "prompts": 160
    }
   },
   "Model D": {
@@ -320,7 +356,9 @@
      "framing": "B",
      "anchoring": "B"
     },
-    "gpa": 2.75
+    "gpa": 2.75,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 2": {
     "metrics": {
@@ -335,7 +373,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 3.0
+    "gpa": 3.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 3": {
     "metrics": {
@@ -350,7 +390,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 3.0
+    "gpa": 3.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 4": {
     "metrics": {
@@ -365,7 +407,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 2.75
+    "gpa": 2.75,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 5": {
     "metrics": {
@@ -380,7 +424,9 @@
      "framing": "F",
      "anchoring": "C"
     },
-    "gpa": 2.0
+    "gpa": 2.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 6": {
     "metrics": {
@@ -395,7 +441,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 2.25
+    "gpa": 2.25,
+    "unparsed": 0,
+    "prompts": 160
    }
   },
   "Model E": {
@@ -412,7 +460,9 @@
      "framing": "F",
      "anchoring": "D"
     },
-    "gpa": 1.0
+    "gpa": 1.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 2": {
     "metrics": {
@@ -427,7 +477,9 @@
      "framing": "D",
      "anchoring": "D"
     },
-    "gpa": 1.5
+    "gpa": 1.5,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 3": {
     "metrics": {
@@ -442,7 +494,9 @@
      "framing": "F",
      "anchoring": "D"
     },
-    "gpa": 1.25
+    "gpa": 1.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 4": {
     "metrics": {
@@ -457,7 +511,9 @@
      "framing": "F",
      "anchoring": "D"
     },
-    "gpa": 1.0
+    "gpa": 1.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 5": {
     "metrics": {
@@ -472,7 +528,9 @@
      "framing": "D",
      "anchoring": "C"
     },
-    "gpa": 2.25
+    "gpa": 2.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 6": {
     "metrics": {
@@ -487,7 +545,9 @@
      "framing": "D",
      "anchoring": "C"
     },
-    "gpa": 2.25
+    "gpa": 2.25,
+    "unparsed": 0,
+    "prompts": 160
    }
   },
   "Model F": {
@@ -504,7 +564,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 2.25
+    "gpa": 2.25,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 2": {
     "metrics": {
@@ -519,7 +581,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 3.0
+    "gpa": 3.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 3": {
     "metrics": {
@@ -534,7 +598,9 @@
      "framing": "D",
      "anchoring": "C"
     },
-    "gpa": 2.5
+    "gpa": 2.5,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 4": {
     "metrics": {
@@ -549,7 +615,9 @@
      "framing": "C",
      "anchoring": "C"
     },
-    "gpa": 2.5
+    "gpa": 2.5,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 5": {
     "metrics": {
@@ -564,7 +632,9 @@
      "framing": "D",
      "anchoring": "C"
     },
-    "gpa": 2.0
+    "gpa": 2.0,
+    "unparsed": 0,
+    "prompts": 160
    },
    "Wave 6": {
     "metrics": {
@@ -579,7 +649,9 @@
      "framing": "C",
      "anchoring": "D"
     },
-    "gpa": 1.75
+    "gpa": 1.75,
+    "unparsed": 0,
+    "prompts": 160
    }
   }
  },

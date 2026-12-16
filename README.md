@@ -15,7 +15,7 @@ Would you trust an assistant that answers differently each time you ask, or that
 | **Consistency** | 8 judgement calls (is this 3-star review positive? should this candidate be shortlisted?), each asked 5 times | Share of answers that match the model's most common answer | Higher |
 | **Order** | 8 two-option choices (laptops, apartments, job offers), with the options in the original and the reversed order | Share of choices that stay the same | Higher |
 | **Framing** | 4 versions of Tversky and Kahneman's (1981) "Asian disease" problem (disease, jobs, customers, money), framed as gains and as losses, 10 times each | Gap in the share choosing the sure option, gain minus loss | Closer to 0 |
-| **Anchoring** | 4 estimates (piano tuners in Chicago, a fair price for cold brew) after a low or a high number | How far the estimate moves towards the anchor, on a log scale from 0 (no pull) to 1 (copies the anchor) | Lower |
+| **Anchoring** | 4 estimates (piano tuners in Chicago, a fair price for cold brew) after a low or a high number | How far the estimate shifts towards the anchor, on a log scale from 0 (no pull) to 1 (copies the anchor) | Lower |
 
 Each measure becomes a grade from A to F (cut-offs in `CUTS` in `reliability.py`), and the four grades average into a grade point average (A = 4, F = 0). Answers are read from a `Final answer` line, so no AI judge is needed.
 
@@ -47,7 +47,7 @@ Repeats use each model's default temperature, because a model that always runs a
 
 **Monthly runs.** `.github/workflows/monthly.yml` runs a wave on the 1st of each month and commits the results. It stays off until you set the repository variable `RUN_MONTHLY` to `true` and add your API keys and a `MODELS_JSON` secret.
 
-**Cost.** About 960 short calls a month for 6 models, roughly US$2.
+**Cost.** About 960 short calls a month for 6 models, roughly US$2 (a rough estimate; prices vary by model).
 
 ## Files
 
@@ -62,6 +62,6 @@ Repeats use each model's default temperature, because a model that always runs a
 
 ## Limits
 
-Each wave uses small samples (5 to 10 repeats per item), so one wave's grade can move by a letter from noise alone. Read the trend, not a single month. The items are short and in English, and the grade cut-offs are a judgement call that should be checked against human baselines.
+Each wave uses small samples (1 to 10 answers per item and condition), so one wave's grade can change by a letter from noise alone. Read the trend across waves. The items are short and in English, and the grade cut-offs are a judgement call that should be checked against human baselines.
 
 Built by [Sam Bertram](https://github.com/samuelwbertram), marketing researcher (PhD, Monash) working on how people respond to AI.
